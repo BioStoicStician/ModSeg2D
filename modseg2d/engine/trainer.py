@@ -7,10 +7,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from medseg2d.data.dataset import SegData, TestData, list_image_names
-from medseg2d.engine.metrics import compute_batch_metrics_torch
-from medseg2d.losses import get_loss_function
-from medseg2d.models.registry import Model_Factory_Class
+from modseg2d.data.dataset import SegData, TestData, list_image_names
+from modseg2d.engine.metrics import compute_batch_metrics_torch
+from modseg2d.losses import get_loss_function
+from modseg2d.models.registry import Model_Factory_Class
 
 
 class Segmentation_Trainer_Class:

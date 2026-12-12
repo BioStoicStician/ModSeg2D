@@ -2,8 +2,8 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from medseg2d.models.unet_layers import unetConv2
-from medseg2d.models.unet_init_weights import init_weights
+from modseg2d.models.unet_layers import unetConv2
+from modseg2d.models.unet_init_weights import init_weights
 '''
     UNet 3+
 '''

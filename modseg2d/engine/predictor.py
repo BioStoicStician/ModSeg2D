@@ -1,12 +1,12 @@
 import os
 import numpy as np
 from PIL import Image
-from medseg2d.data.dataset import TestData, list_image_names
-from medseg2d.models.registry import Model_Factory_Class
+from modseg2d.data.dataset import TestData, list_image_names
+from modseg2d.models.registry import Model_Factory_Class
 
 
 class Segmentation_Predictor_Class:
-    """Runs batch inference using a saved MedSeg2D-ONN checkpoint."""
+    """Runs batch inference using a saved ModSeg2D checkpoint."""
 
     def __init__(self, checkpoint_path, device=None):
         import torch
@@ -72,7 +72,7 @@ class Segmentation_Predictor_Class:
                     Image.fromarray(arr).save(out_path)
                     saved.append(out_path)
 
-        print(f"[MedSeg2D-ONN] Saved {len(saved)} predicted mask(s) -> {out_dir}")
+        print(f"[ModSeg2D] Saved {len(saved)} predicted mask(s) -> {out_dir}")
         return saved
 
 
@@ -126,7 +126,7 @@ class Cascaded_Segmentation_Pipeline_Class:
                 shutil.copy2(os.path.join(spec_dir, fname), os.path.join(out_dir, fname))
 
         print(
-            f"[MedSeg2D-ONN] Cascaded inference complete -> {out_dir} "
+            f"[ModSeg2D] Cascaded inference complete -> {out_dir} "
             f"(kept generalized: {kept_count}, routed to specialized [k <= {self.pixel_threshold}]: {routed_count})"
         )
         return {"output_dir": out_dir, "generalized_kept": kept_count, "specialized_routed": routed_count}

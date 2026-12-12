@@ -8,7 +8,7 @@ import torch
 from torch import nn
 import torch.utils.model_zoo as model_zoo
 
-from medseg2d.models import dla_dataset_meta as dataset
+from modseg2d.models import dla_dataset_meta as dataset
 
 BatchNorm = nn.BatchNorm2d
 

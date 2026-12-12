@@ -1,4 +1,4 @@
-# MedSeg2D-ONN — Modular 2D Medical Image Segmentation Framework (CNN, Self-ONN & Cascaded)
+# ModSeg2D — Modular 2D Segmentation for Medical Images
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
@@ -6,7 +6,7 @@
 [![Sensors 2023](https://img.shields.io/badge/Sensors%202023-10.3390%2Fs23218890-indigo.svg)](https://doi.org/10.3390/s23218890)
 [![ISMRM 2022](https://img.shields.io/badge/ISMRM%202022-Abstract%20%233201-purple.svg)](https://doi.org/10.58530/2022/3201)
 
-**MedSeg2D-ONN** is a modular PyTorch 2D medical image segmentation toolkit originally developed for automated **liver segmentation from T1-weighted abdominal MRI** (*Sensors*, 2023; *ISMRM*, 2022) and engineered as a reusable CLI, Python library, and Jupyter/Colab notebook workflow. It unifies all **24 state-of-the-art encoder–decoder CNNs** benchmarked in the study, **Self-Organized Operational Neural Networks (Self-ONN / Super-ONN)**, custom UNet/DLA/Tiramisu architectures, 5-fold cross-validation training, and the **2-stage Cascaded Network for Handling Anatomical Ambiguity**.
+**ModSeg2D** is a modular PyTorch 2D medical image segmentation toolkit originally developed for automated **liver segmentation from T1-weighted abdominal MRI** (*Sensors*, 2023; *ISMRM*, 2022) and engineered as a reusable CLI, Python library, and Jupyter/Colab notebook workflow. It unifies all **24 state-of-the-art encoder–decoder CNNs** benchmarked in the study, **Self-Organized Operational Neural Networks (Self-ONN / Super-ONN)**, custom UNet/DLA/Tiramisu architectures, 5-fold cross-validation training, and the **2-stage Cascaded Network for Handling Anatomical Ambiguity**.
 
 > **Free to Use:** Code is released under the [MIT License](LICENSE) — completely free to use, modify, extend, and distribute. All reproduced figures and tables from Hossain et al., *Sensors* 2023, 23(21), 8890 are Open Access under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -156,7 +156,7 @@
 ## Supported Architectures
 
 1. **All 24 *Sensors* (2023) Benchmark Models (`8 Encoders × 3 Decoders`):** `Resnet18`, `Resnet50`, `Resnet152`, `inceptionv4`, `Inceptionresnetv2`, `Densenet121`, `Densenet161`, `Densenet201` × `UNet`, `UnetPlusPlus`, `FPN` (plus dynamic `<encoder>*<Decoder>` syntax such as `densenet201*UnetPlusPlus` with optional `scse` decoder attention).
-2. **Self-ONN & Super-ONN Models (`medseg2d/models/selfonn.py`, `selfonn_unet.py`):** `Self_UNet`, `SelfUNet_compact`, `SelfUNet_super_compact`, `SuperUNet_super_compact`, `Super_FPN`, `Attention_Super_FPN` (configurable Taylor polynomial order `q_order`, `up_q_order`, `out_q_order`, and `ONN=True` `[-1, 1]` input scaling).
+2. **Self-ONN & Super-ONN Models (`modseg2d/models/selfonn.py`, `selfonn_unet.py`):** `Self_UNet`, `SelfUNet_compact`, `SelfUNet_super_compact`, `SuperUNet_super_compact`, `Super_FPN`, `Attention_Super_FPN` (configurable Taylor polynomial order `q_order`, `up_q_order`, `out_q_order`, and `ONN=True` `[-1, 1]` input scaling).
 3. **Custom PyTorch 2D CNN Architectures:** `UNet`, `UNet_org`, `M_UNet`, `K_UNet`, `UNet_2Plus`, `UNet_3Plus`, `MultiResUNet`, `DenseNet103_Tiramisu`, `dla34up`, `dla60up`, `dla102up`, `dla169up`.
 
 ---
@@ -165,32 +165,32 @@
 
 ```bash
 pip install -e ".[torch]"
-medseg2d list-models
+modseg2d list-models
 ```
 
 ### Option A — Interactive Jupyter / Colab Runner Notebook
-Open [`notebooks/MedSeg2D_Workflow.ipynb`](notebooks/MedSeg2D_Workflow.ipynb) to prepare 5-fold splits, select any of the 24 CNN or Self-ONN models, run training, execute single-stage or cascaded inference, and evaluate predictions cell-by-cell.
+Open [`notebooks/ModSeg2D_Workflow.ipynb`](notebooks/ModSeg2D_Workflow.ipynb) to prepare 5-fold splits, select any of the 24 CNN or Self-ONN models, run training, execute single-stage or cascaded inference, and evaluate predictions cell-by-cell.
 
-### Option B — Command-Line Tool (`medseg2d`)
+### Option B — Command-Line Tool (`modseg2d`)
 
 ```bash
 # 1. Create 5-fold cross-validation splits from RawData/{images,masks}
-medseg2d prepare-folds --raw-dir ./RawData --output-dir ./Data --folds 5 --val-ratio 0.1
+modseg2d prepare-folds --raw-dir ./RawData --output-dir ./Data --folds 5 --val-ratio 0.1
 
 # 2. Generate a starter JSON experiment config
-medseg2d init-config -o experiment_config.json
+modseg2d init-config -o experiment_config.json
 
 # 3. Train across folds (saves best checkpoints, learning curves, CSV/Excel summary & masks)
-medseg2d train --config experiment_config.json
+modseg2d train --config experiment_config.json
 
 # 4. Run single-stage inference
-medseg2d predict \
+modseg2d predict \
   --checkpoint ./Results/Densenet201_UnetPlusPlus_T1Liver/Densenet201_UnetPlusPlus_T1Liver_fold_1_best.pt \
   --input-dir ./Data/Test/fold_1/images \
   --output-dir ./PredMasks
 
 # 5. Run 2-stage Cascaded Inference (Fig. 7 & Eq. 12: route slices with k <= 750 px to specialized model)
-medseg2d predict-cascaded \
+modseg2d predict-cascaded \
   --generalized-ckpt Densenet201_UnetPlusPlus_fold_1_best.pt \
   --specialized-ckpt Resnet18_UNet_small_fold_1_best.pt \
   --input-dir ./Data/Test/fold_1/images \
@@ -198,7 +198,7 @@ medseg2d predict-cascaded \
   --pixel-threshold 750
 
 # 6. Evaluate predicted masks against ground truth (DSC, IoU, Accuracy)
-medseg2d eval --gt-dir ./Data/Test/fold_1/masks --pred-dir ./CascadedMasks --save-csv eval_fold_1.csv
+modseg2d eval --gt-dir ./Data/Test/fold_1/masks --pred-dir ./CascadedMasks --save-csv eval_fold_1.csv
 ```
 
 ---
@@ -206,8 +206,8 @@ medseg2d eval --gt-dir ./Data/Test/fold_1/masks --pred-dir ./CascadedMasks --sav
 ## Repository Structure
 
 ```text
-MedSeg2D-ONN/
-├── medseg2d/
+ModSeg2D/
+├── modseg2d/
 │   ├── config.py                     # Default CHAOS T1-DUAL config & JSON I/O
 │   ├── data/
 │   │   ├── dataset.py                # SegData, TestData, Fold_Splitter_Class
@@ -225,9 +225,9 @@ MedSeg2D-ONN/
 │   │   ├── predictor.py              # Segmentation_Predictor_Class & Cascaded_Segmentation_Pipeline_Class
 │   │   ├── evaluator.py              # Mask_Evaluator_Class
 │   │   └── metrics.py                # DSC, IoU, Pixel Accuracy
-│   └── cli.py                        # Unified `medseg2d` CLI
+│   └── cli.py                        # Unified `modseg2d` CLI
 ├── notebooks/
-│   └── MedSeg2D_Workflow.ipynb       # Linear Jupyter/Colab notebook runner
+│   └── ModSeg2D_Workflow.ipynb       # Linear Jupyter/Colab notebook runner
 ├── docs/
 │   └── figures/                      # All 10 Open-Access (CC BY 4.0) figures from Sensors 2023
 ├── matlab_fold_utils/                # Original MATLAB 5-fold & 3-CH helper scripts
@@ -241,7 +241,7 @@ MedSeg2D-ONN/
 
 ## Citations & Associated Publications
 
-If you use **MedSeg2D-ONN** or build upon this work, please cite our journal article and conference abstract:
+If you use **ModSeg2D** or build upon this work, please cite our journal article and conference abstract:
 
 1. **Hossain, M. S. A.**, Gul, S., Chowdhury, M. E. H., Khan, M. S., Sumon, M. S. I., Bhuiyan, E. H., Khandakar, A., Hossain, M., Sadique, A., Al-Hashimi, I., Ayari, M. A., Mahmud, S., & Alqahtani, A. (2023). Deep Learning Framework for Liver Segmentation from T1-Weighted MRI Images. *Sensors*, 23(21), 8890. https://doi.org/10.3390/s23218890 ([PMC10650219](https://pmc.ncbi.nlm.nih.gov/articles/PMC10650219/))
 2. **Hossain, M. S. A.**, Chowdhury, M. E. H., Bhuyian, E. H., Rahman, T., Mahbub, Z. B., Khandakar, A., Tahir, A., Hossain, M. S., & Khan, M. S. (2022). Deep learning based liver segmentation using T1 weighted abdominal MRI. *Proceedings of the Joint Annual Meeting ISMRM-ESMRMB & ISMRT 31st Annual Meeting*, Abstract #3201. https://doi.org/10.58530/2022/3201 ([ISMRM Archive](https://archive.ismrm.org/2022/3201.html))

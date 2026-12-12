@@ -2,8 +2,8 @@ def get_loss_function(loss_type, class_weights=None, device=None):
     """Instantiate a supported segmentation loss function."""
     import torch
     import torch.nn as nn
-    from medseg2d.losses.segmentation_losses import CompoundLoss, DiceLoss
-    from medseg2d.losses.weighted_focal_loss import WeightedFocalLoss
+    from modseg2d.losses.segmentation_losses import CompoundLoss, DiceLoss
+    from modseg2d.losses.weighted_focal_loss import WeightedFocalLoss
 
     if loss_type == "CrossEntropy":
         weight_tensor = None

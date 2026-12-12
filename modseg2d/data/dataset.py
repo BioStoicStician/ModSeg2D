@@ -80,7 +80,7 @@ class Fold_Splitter_Class:
                 f"Train={len(train_files)} | Val={len(val_files)} | Test={len(test_files)}"
             )
 
-        print(f"[MedSeg2D-ONN] Created {self.num_folds}-fold splits in {self.output_data_dir}")
+        print(f"[ModSeg2D] Created {self.num_folds}-fold splits in {self.output_data_dir}")
         return summary
 
 

@@ -125,7 +125,7 @@ class Model_Factory_Class:
 
         # 3. Self-ONN & Super-ONN segmentation architectures
         elif name in SELFONN_MODELS:
-            from medseg2d.models import selfonn_unet
+            from modseg2d.models import selfonn_unet
             cls = getattr(selfonn_unet, name)
             model = cls(
                 in_channels=self.in_channels,
@@ -138,36 +138,36 @@ class Model_Factory_Class:
 
         # 4. Custom PyTorch 2D CNN architectures
         elif name == "UNet":
-            from medseg2d.models.unet import UNet
+            from modseg2d.models.unet import UNet
             model = UNet(in_channels=self.in_channels, out_channels=self.out_channels, init_features=self.u_init_features)
         elif name == "UNet_org":
-            from medseg2d.models.unet_org import UNet as UNetOrg
+            from modseg2d.models.unet_org import UNet as UNetOrg
             model = UNetOrg(in_channels=self.in_channels, n_classes=self.out_channels)
         elif name == "M_UNet":
-            from medseg2d.models.modified_unet import M_UNet
+            from modseg2d.models.modified_unet import M_UNet
             model = M_UNet(in_channels=self.in_channels, out_channels=self.out_channels, init_features=self.u_init_features)
         elif name == "K_UNet":
-            from medseg2d.models.keras_unet import K_UNet
+            from modseg2d.models.keras_unet import K_UNet
             model = K_UNet(in_channels=self.in_channels, out_channels=self.out_channels, init_features=self.u_init_features)
         elif name == "UNet_2Plus":
-            from medseg2d.models.unet_2plus import UNet_2Plus
+            from modseg2d.models.unet_2plus import UNet_2Plus
             model = UNet_2Plus(in_channels=self.in_channels, n_classes=self.out_channels)
         elif name == "UNet_3Plus":
-            from medseg2d.models.unet_3plus import UNet_3Plus
+            from modseg2d.models.unet_3plus import UNet_3Plus
             model = UNet_3Plus(in_channels=self.in_channels, n_classes=self.out_channels)
         elif name == "MultiResUNet":
-            from medseg2d.models.multires_unet import MultiResUNet
+            from modseg2d.models.multires_unet import MultiResUNet
             model = MultiResUNet(in_features=self.u_init_features, alpha=1.67, in_channels=self.in_channels, out_channels=self.out_channels)
         elif name == "DenseNet103_Tiramisu":
-            from medseg2d.models.tiramisu import DenseNet103
+            from modseg2d.models.tiramisu import DenseNet103
             model = DenseNet103(in_channels=self.in_channels, n_classes=self.out_channels)
         elif name in ("dla34up", "dla60up", "dla102up", "dla169up"):
-            from medseg2d.models import dla_up
+            from modseg2d.models import dla_up
             fn = getattr(dla_up, name)
             model = fn(input_channels=self.in_channels, classes=self.out_channels, pretrained_base=self.encoder_weights)
         else:
             raise ValueError(
-                f"Unknown model '{name}'. Run `medseg2d list-models` to see all supported architectures."
+                f"Unknown model '{name}'. Run `modseg2d list-models` to see all supported architectures."
             )
 
         if device is None:

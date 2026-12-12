@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from medseg2d.models import dla
+from modseg2d.models import dla
 
 BatchNorm = nn.BatchNorm2d
 

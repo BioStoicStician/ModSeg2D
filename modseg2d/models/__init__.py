@@ -1,4 +1,4 @@
-from medseg2d.models.registry import (
+from modseg2d.models.registry import (
     PAPER_24_MODELS,
     SELFONN_MODELS,
     CUSTOM_CNN_MODELS,

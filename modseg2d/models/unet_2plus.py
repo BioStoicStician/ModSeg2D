@@ -2,8 +2,8 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from medseg2d.models.unet_layers import unetConv2, unetUp_origin
-from medseg2d.models.unet_init_weights import init_weights
+from modseg2d.models.unet_layers import unetConv2, unetUp_origin
+from modseg2d.models.unet_init_weights import init_weights
 import numpy as np
 from torchvision import models
 class UNet_2Plus(nn.Module):

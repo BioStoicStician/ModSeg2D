@@ -2,8 +2,8 @@ import os
 import numpy as np
 import pandas as pd
 from PIL import Image
-from medseg2d.data.dataset import list_image_names
-from medseg2d.engine.metrics import compute_dsc_np, compute_iou_np, compute_pixel_acc_np
+from modseg2d.data.dataset import list_image_names
+from modseg2d.engine.metrics import compute_dsc_np, compute_iou_np, compute_pixel_acc_np
 
 
 class Mask_Evaluator_Class:
@@ -51,7 +51,7 @@ class Mask_Evaluator_Class:
         global_iou = compute_iou_np(all_gt, all_pred) * 100.0 if all_gt else 0.0
         global_dsc = compute_dsc_np(all_gt, all_pred) * 100.0 if all_gt else 0.0
 
-        print("\n[MedSeg2D-ONN] Mask Evaluation Summary")
+        print("\n[ModSeg2D] Mask Evaluation Summary")
         print("-" * 48)
         print(f"  Evaluated Slices  : {len(df)}")
         print(f"  Global Accuracy   : {global_acc:.2f}%")

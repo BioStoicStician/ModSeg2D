@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import numpy as np 
-from medseg2d.models.selfonn import SuperONN1d, SuperONN2d, SelfONN1d, SelfONN2d, TransposeSelfONN2d
+from modseg2d.models.selfonn import SuperONN1d, SuperONN2d, SelfONN1d, SelfONN2d, TransposeSelfONN2d
 
 class Self_UNet(nn.Module):
 

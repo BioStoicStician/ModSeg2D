@@ -1,17 +1,17 @@
 import argparse
 import json
 import sys
-from medseg2d import __version__
-from medseg2d.config import default_config, load_config, save_config
-from medseg2d.data.dataset import Fold_Splitter_Class
-from medseg2d.engine.evaluator import Mask_Evaluator_Class
-from medseg2d.models.registry import list_available_models
+from modseg2d import __version__
+from modseg2d.config import default_config, load_config, save_config
+from modseg2d.data.dataset import Fold_Splitter_Class
+from modseg2d.engine.evaluator import Mask_Evaluator_Class
+from modseg2d.models.registry import list_available_models
 
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="medseg2d",
-        description="MedSeg2D-ONN: Modular 2D medical image segmentation framework (24 SMP CNNs, Self-ONN & Cascaded).",
+        prog="modseg2d",
+        description="ModSeg2D: Modular 2D medical image segmentation framework (24 SMP CNNs, Self-ONN & Cascaded).",
     )
     parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
 
@@ -20,7 +20,7 @@ def build_parser():
     subparsers.add_parser("list-models", help="List all 24 Sensors-2023 benchmark models, Self-ONN, and custom CNNs.")
 
     p_init = subparsers.add_parser("init-config", help="Write a starter JSON experiment configuration file.")
-    p_init.add_argument("-o", "--output", default="medseg2d_config.json", help="Destination JSON file path.")
+    p_init.add_argument("-o", "--output", default="modseg2d_config.json", help="Destination JSON file path.")
 
     p_folds = subparsers.add_parser("prepare-folds", help="Split RawData/{images,masks} into k-fold Train/Val/Test folders.")
     p_folds.add_argument("--raw-dir", required=True, help="RawData directory containing images/ and masks/.")
@@ -60,7 +60,7 @@ def main(argv=None):
         print(json.dumps(list_available_models(), indent=2))
     elif args.command == "init-config":
         out = save_config(default_config(), args.output)
-        print(f"[MedSeg2D-ONN] Wrote starter config -> {out}")
+        print(f"[ModSeg2D] Wrote starter config -> {out}")
     elif args.command == "prepare-folds":
         Fold_Splitter_Class(
             raw_data_dir=args.raw_dir,
@@ -70,16 +70,16 @@ def main(argv=None):
             seed=args.seed,
         ).create_folds()
     elif args.command == "train":
-        from medseg2d.engine.trainer import Segmentation_Trainer_Class
+        from modseg2d.engine.trainer import Segmentation_Trainer_Class
         cfg = load_config(args.config)
         Segmentation_Trainer_Class(cfg).run()
     elif args.command == "predict":
-        from medseg2d.engine.predictor import Segmentation_Predictor_Class
+        from modseg2d.engine.predictor import Segmentation_Predictor_Class
         Segmentation_Predictor_Class(args.checkpoint).predict_directory(
             args.input_dir, args.output_dir, threshold=args.threshold
         )
     elif args.command == "predict-cascaded":
-        from medseg2d.engine.predictor import Cascaded_Segmentation_Pipeline_Class
+        from modseg2d.engine.predictor import Cascaded_Segmentation_Pipeline_Class
         Cascaded_Segmentation_Pipeline_Class(
             args.generalized_ckpt, args.specialized_ckpt, pixel_threshold=args.pixel_threshold
         ).predict_directory(args.input_dir, args.output_dir)

@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from medseg2d.models.unet_init_weights import init_weights
+from modseg2d.models.unet_init_weights import init_weights
 
 
 class unetConv2(nn.Module):
