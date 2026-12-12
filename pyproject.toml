@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medseg2d-onn"
+version = "1.0.0"
+description = "Modular 2D medical image segmentation framework supporting 24 CNN encoder-decoders, Self-ONN/Super-ONN networks, and 2-stage cascaded refinement."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [{ name = "Sakib Abrar Hossain" }]
+dependencies = [
+    "numpy",
+    "pandas",
+    "pillow",
+    "matplotlib",
+    "scikit-image",
+]
+
+[project.optional-dependencies]
+torch = [
+    "torch>=1.10",
+    "torchvision>=0.11",
+    "segmentation-models-pytorch>=0.3",
+    "openpyxl",
+]
+
+[project.scripts]
+medseg2d = "medseg2d.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["medseg2d*"]

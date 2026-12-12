@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.DS_Store
+*:Zone.Identifier
+*.pt
+*.pth
+*.xlsx
+workspace/
+Data/
+RawData/
+Results/
+Generated_Masks/
